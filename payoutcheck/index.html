@@ -83,6 +83,9 @@
     <div class="card" style="border-color:var(--accent)"><strong>Growth — $79/mo (Popular)</strong><p class="sub">Up to 5,000 orders/mo · Daily automated anomaly alerts · Chargeback &amp; fee drift breakdown</p></div>
     <div class="card"><strong>Agency / Bookkeeper — $199/mo</strong><p class="sub">Up to 15 client stores · White-label accountant reconciliation exports · Batch multi-store reconciliation</p></div>
   </div>
+  <div class="btns" style="margin-top:20px;">
+    <a id="bookPayoutBtn" class="btn-primary" style="display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;" href="#contact-payoutcheck">Start 7-Day Pilot / Request Agency Access →</a>
+  </div>
 </div>
 
 <script type="module">
@@ -140,6 +143,14 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 bindFileInput('shopifyFile', 'shopifyCsv');
 bindFileInput('bankFile', 'bankCsv');
 loadDemo();
+
+const payoutBtn = document.getElementById('bookPayoutBtn');
+if (payoutBtn) {
+  const addr = [115,111,108,100,105,101,114,107,105,110,103,48,52,100,64,103,109,97,105,108,46,99,111,109].map(c => String.fromCharCode(c)).join('');
+  const subj = encodeURIComponent('PayoutCheck Pilot / Agency Access');
+  const body = encodeURIComponent('Hi Yudi,\n\nWe would like to try PayoutCheck for our Shopify stores.\n\nCompany / Firm:\nNumber of Shopify Stores:\n');
+  payoutBtn.href = 'mailto:' + addr + '?subject=' + subj + '&body=' + body;
+}
 </script>
 </body>
 </html>

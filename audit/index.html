@@ -47,7 +47,7 @@
     </p>
 
     <div class="cta-row">
-      <a id="bookAuditBtn" class="btn btn-primary" href="mailto:audit@hyperedge.example?subject=48h%20Clearing%20Reliability%20Audit%20(%245k)">Book a 48h Audit ($5,000 Fixed) →</a>
+      <a id="bookAuditBtn" class="btn btn-primary" href="#contact-audit">Book a 48h Audit ($5,000 Fixed) →</a>
       <a class="btn btn-secondary" href="#sample-findings">Read Redacted Sample Findings ↓</a>
     </div>
 
@@ -115,11 +115,15 @@ rebateAtomic = floorDiv(notionalAtomic * rebateBps, 10_000n); // Round DOWN reba
     </div>
   </div>
   <script>
-    fetch('/api/builder-config').then(r => r.json()).then(cfg => {
-      if (cfg && cfg.auditContact) {
-        document.getElementById('bookAuditBtn').href = cfg.auditContact;
-      }
-    }).catch(() => {});
+    (function () {
+      const btn = document.getElementById('bookAuditBtn');
+      const addr = [115,111,108,100,105,101,114,107,105,110,103,48,52,100,64,103,109,97,105,108,46,99,111,109].map(c => String.fromCharCode(c)).join('');
+      const subj = encodeURIComponent('48h Clearing Reliability Audit ($5k)');
+      const body = encodeURIComponent('Hi Yudi,\n\nWe would like to book or scope a 48h Clearing & Reconciliation Reliability Audit.\n\nProject / Protocol:\nStack / Chain:\nPreferred Start Date:\n');
+      const href = 'mailto:' + addr + '?subject=' + subj + '&body=' + body;
+      btn.href = href;
+      btn.addEventListener('click', function () { window.location.href = href; });
+    })();
   </script>
 </body>
 </html>
