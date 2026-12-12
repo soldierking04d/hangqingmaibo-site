@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Financial Ledger &amp; Clearing Reliability Engineering</title>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#1f2a3d; --text:#e8eef9; --muted:#94a3b8; --accent:#22d3ee; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:960px; margin:0 auto; padding:48px 20px 72px; }
+    .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(34,211,238,.12); color:var(--accent); border:1px solid rgba(34,211,238,.3); }
+    h1 { font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:17px; max-width:740px; margin:0 0 36px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card h2 { margin:10px 0 8px; font-size:21px; }
+    .card p { color:var(--muted); font-size:14px; margin:0 0 20px; }
+    .tag { font-size:12px; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.04em; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14px; background:var(--accent); color:#04131e; text-align:center; }
+    .footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">Independent Financial Infrastructure &amp; Reconciliation Practice</span>
+    <h1>Zero-Drift Clearing, Settlement &amp; Payout Reconciliation Tools.</h1>
+    <p class="sub">
+      Built by a 15-year distributed-systems architect specializing in high-throughput order pipelines (~200,000 TPS), double-entry ledger invariants, and deterministic financial reconciliation.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">For Perp-DEX, PayFi &amp; Stablecoin Teams</div>
+          <h2>48-Hour Clearing &amp; Ledger Reliability Audit</h2>
+          <p>Fixed-scope read-only architecture &amp; code audit covering cross-day UTC funding races, webhook idempotency replays, and integer-atomic conservation invariants. Includes redacted sample findings and drop-in SQL/code patches.</p>
+        </div>
+        <a class="btn" href="./audit/">View 48h Audit &amp; Sample Findings →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tag">For Shopify Brands &amp; E-Commerce Bookkeepers</div>
+          <h2>PayoutCheck — Instant Browser CSV Reconciler</h2>
+          <p>100% client-side integer-cent reconciliation of Shopify Payouts vs Bank Statement Deposits. Isolates pending settlements, silent fee drift, missing deposits, and duplicate bank rows — your CSV data never leaves your browser.</p>
+        </div>
+        <a class="btn" href="./payoutcheck/">Launch PayoutCheck Free Demo →</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      Strictly non-custodial · Read-only advisory &amp; local browser utilities · Zero user data stored on server.
+    </div>
+  </div>
+</body>
+</html>

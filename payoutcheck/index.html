@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PayoutCheck — 100% Client-Side Shopify Payout vs Bank CSV Reconciler</title>
+  <style>
+    :root { --bg:#0b101b; --card:#131b2c; --border:#23304a; --text:#e8eef9; --muted:#94a3b8; --accent:#38bdf8; --green:#34d399; --amber:#fbbf24; --red:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:28px 20px 64px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:22px; padding-bottom:12px; border-bottom:1px solid var(--border); font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.35); }
+    .privacy { display:inline-block; margin-left:8px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(52,211,153,.14); color:var(--green); border:1px solid rgba(52,211,153,.35); }
+    h1 { font-size:32px; margin:12px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:16px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:760px) { .grid2 { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; }
+    .file-lbl { font-size:12px; color:var(--accent); cursor:pointer; border:1px dashed rgba(56,189,248,.45); padding:4px 10px; border-radius:6px; }
+    .file-lbl input { display:none; }
+    textarea { width:100%; height:160px; background:#090d16; color:#cbd5e1; border:1px solid var(--border); border-radius:8px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; align-items:center; }
+    button { cursor:pointer; border:none; border-radius:8px; padding:10px 18px; font-weight:700; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#04131e; }
+    .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:18px 0; }
+    .kpi { background:#0e1524; border:1px solid var(--border); border-radius:10px; padding:14px; }
+    .kpi .lbl { color:var(--muted); font-size:12px; }
+    .kpi .val { font-size:22px; font-weight:800; margin-top:4px; }
+    .ok { color:var(--green); } .warn { color:var(--amber); } .bad { color:var(--red); }
+    pre { background:#080c14; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; color:#cbd5e1; max-height:460px; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:28px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="../">← Back to Overview</a></div>
+    <div><a href="../audit/">48h Clearing Reliability Audit →</a></div>
+  </div>
+
+  <div>
+    <span class="badge">Read-Only · Zero Accounting Migration · Integer-Cent Precision</span>
+    <span class="privacy">100% In-Browser · CSV Data Never Leaves Your Device</span>
+  </div>
+  <h1>PayoutCheck — Where Did Your Missing Shopify Payout Go?</h1>
+  <p class="sub">Shopify tells you how much you sold. PayoutCheck reconciles your Shopify Payouts against Bank Deposits locally in 3 seconds — isolating pending settlements, silent fee deductions, missing deposits, and duplicate bank rows.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <strong>1. Shopify Payouts CSV</strong>
+        <label class="file-lbl">Upload .csv <input type="file" accept=".csv,.txt" id="shopifyFile" /></label>
+      </div>
+      <textarea id="shopifyCsv" placeholder="Paste Shopify Payouts CSV or upload a .csv file..."></textarea>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <strong>2. Bank Statement Deposits CSV</strong>
+        <label class="file-lbl">Upload .csv <input type="file" accept=".csv,.txt" id="bankFile" /></label>
+      </div>
+      <textarea id="bankCsv" placeholder="Paste Bank Deposits CSV or upload a .csv file..."></textarea>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="btn-primary" id="runBtn">Run 3-Second Reconciliation →</button>
+    <button class="btn-ghost" id="demoBtn">Load Demo Month ($90,860 Payouts)</button>
+    <button class="btn-ghost" id="exportBtn">Download JSON Audit Report</button>
+  </div>
+
+  <div id="kpis" class="kpis"></div>
+  <div class="card">
+    <strong>Audit Findings &amp; Traceable Explanation</strong>
+    <pre id="out">Loading client-side integer-cent engine...</pre>
+  </div>
+
+  <div class="pricing">
+    <div class="card"><strong>Starter — $29/mo</strong><p class="sub">Up to 500 orders/mo · Weekly PayoutCheck digest · Read-only CSV/API</p></div>
+    <div class="card" style="border-color:var(--accent)"><strong>Growth — $79/mo (Popular)</strong><p class="sub">Up to 5,000 orders/mo · Daily automated anomaly alerts · Chargeback &amp; fee drift breakdown</p></div>
+    <div class="card"><strong>Agency / Bookkeeper — $199/mo</strong><p class="sub">Up to 15 client stores · White-label accountant reconciliation exports · Batch multi-store reconciliation</p></div>
+  </div>
+</div>
+
+<script type="module">
+import { reconcilePayouts, DEMO_SHOPIFY_CSV, DEMO_BANK_CSV } from './reconcile-engine.js';
+
+let lastResult = null;
+
+function bindFileInput(inputId, targetId) {
+  document.getElementById(inputId).addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    document.getElementById(targetId).value = await file.text();
+    runReconcile();
+  });
+}
+
+function runReconcile(asOfDate = new Date().toISOString().slice(0, 10)) {
+  try {
+    const result = reconcilePayouts({
+      shopifyCsv: document.getElementById('shopifyCsv').value,
+      bankCsv: document.getElementById('bankCsv').value,
+      asOfDate,
+    });
+    lastResult = result;
+    const s = result.summary;
+    document.getElementById('kpis').innerHTML = `
+      <div class="kpi"><div class="lbl">Expected Settled</div><div class="val">${s.expectedSettled}</div></div>
+      <div class="kpi"><div class="lbl">Matched Bank Deposits</div><div class="val ok">${s.matchedBank}</div></div>
+      <div class="kpi"><div class="lbl">Pending Settlement</div><div class="val warn">${s.pending}</div></div>
+      <div class="kpi"><div class="lbl">Needs Review (${s.issueCount} flags)</div><div class="val ${s.issueCount ? 'bad' : 'ok'}">${s.totalNeedsReview}</div></div>
+    `;
+    document.getElementById('out').textContent = JSON.stringify(result, null, 2);
+  } catch (err) {
+    document.getElementById('out').textContent = 'Error: ' + (err?.message || String(err));
+  }
+}
+
+function loadDemo() {
+  document.getElementById('shopifyCsv').value = DEMO_SHOPIFY_CSV;
+  document.getElementById('bankCsv').value = DEMO_BANK_CSV;
+  runReconcile('2026-12-12');
+}
+
+document.getElementById('runBtn').addEventListener('click', () => runReconcile());
+document.getElementById('demoBtn').addEventListener('click', loadDemo);
+document.getElementById('exportBtn').addEventListener('click', () => {
+  if (!lastResult) return;
+  const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `payoutcheck-report-${lastResult.asOfDate}.json`;
+  a.click();
+});
+
+bindFileInput('shopifyFile', 'shopifyCsv');
+bindFileInput('bankFile', 'bankCsv');
+loadDemo();
+</script>
+</body>
+</html>

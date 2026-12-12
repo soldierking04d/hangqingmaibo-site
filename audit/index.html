@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>48-Hour Perp-DEX &amp; Stablecoin Clearing Reliability Audit ($5,000 Fixed)</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#121926; --border:#1f2a3d; --text:#e6edf7; --muted:#94a3b8; --accent:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:28px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:14px; }
+    .topbar a { color:var(--accent); text-decoration:none; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(34,211,238,.12); color:var(--accent); border:1px solid rgba(34,211,238,.3); }
+    h1 { font-size:34px; line-height:1.2; margin:14px 0 12px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:17px; max-width:780px; margin:0 0 24px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 32px; }
+    .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; }
+    .btn-primary { background:var(--accent); color:#06121c; }
+    .btn-secondary { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin:20px 0 32px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:17px; }
+    .muted { color:var(--muted); font-size:14px; }
+    .tag-crit { color:var(--red); font-weight:700; font-size:12px; text-transform:uppercase; }
+    .tag-high { color:var(--amber); font-weight:700; font-size:12px; text-transform:uppercase; }
+    .section-title { font-size:22px; margin:36px 0 14px; border-left:3px solid var(--accent); padding-left:12px; }
+    .finding { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:16px; }
+    .finding pre { background:#080c13; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:13px; color:#cbd5e1; }
+    ul { padding-left:20px; }
+    li { margin-bottom:6px; }
+    .footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div><a href="../">← Back to Overview</a></div>
+      <div><span class="pill">48-Hour Fixed-Scope · $5,000 USDC / Wire</span></div>
+    </div>
+
+    <span class="pill">Ex-Exchange Clearing &amp; Settlement Tech Lead · 15 Years Financial Systems</span>
+    <h1>Stop Silent Balance Drift Before Your Next Volatility Spike.</h1>
+    <p class="sub">
+      A focused <strong>48-hour, read-only Clearing, Ledger &amp; Reconciliation Reliability Audit</strong> for Perp-DEXs, Hyperliquid HIP-3 builders, PayFi rails, and stablecoin neobanks.
+      Built by a 15-year distributed systems architect who previously led spot order placement &amp; cancellation pipelines (~200,000 TPS) and multi-currency exchange clearing &amp; settlement engineering.
+    </p>
+
+    <div class="cta-row">
+      <a id="bookAuditBtn" class="btn btn-primary" href="mailto:audit@hyperedge.example?subject=48h%20Clearing%20Reliability%20Audit%20(%245k)">Book a 48h Audit ($5,000 Fixed) →</a>
+      <a class="btn btn-secondary" href="#sample-findings">Read Redacted Sample Findings ↓</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>What Standard Smart-Contract Audits Miss</h3>
+        <p class="muted">Solidity scanners check reentrancy. They rarely catch off-chain/on-chain clearing drift, cross-day UTC funding cutoffs, duplicate webhook credit replays, or rounding dust leaks.</p>
+      </div>
+      <div class="card">
+        <h3>Zero Custody · Zero Prod Access Risk</h3>
+        <p class="muted">100% read-only review of your ledger schema, settlement workers, reconciliation SQL, and contract math under strict NDA. We never touch keys, custody, or production funds.</p>
+      </div>
+      <div class="card">
+        <h3>Exact 48-Hour Deliverables</h3>
+        <p class="muted">1) Executive Risk Matrix, 2) Line-by-line Root-Cause Report with reproduction traces, 3) Drop-in SQL/Code Invariant &amp; Idempotency Patch Specs, 4) 60-min CTO Walk-Through.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="sample-findings">Redacted Sample Audit Findings (Real Failure Patterns We Catch)</h2>
+
+    <div class="finding">
+      <div class="tag-crit">CRITICAL · Finding #01 — Cross-Day UTC Funding &amp; Ledger Snapshot Race</div>
+      <h3>Silent Unbacked Balance Drift During Hourly Funding + Liquidation Overlap</h3>
+      <p class="muted"><strong>Root Cause:</strong> Funding settlement batch reads position sizes at <code>T+00:00.000</code> using READ COMMITTED while concurrent liquidation engine mutates margin balances without an epoch sequence fence.</p>
+      <p class="muted"><strong>Impact:</strong> Under high volatility, 0.3%–1.2% of funding debits double-apply or drop against closed positions, causing silent platform bad-debt accumulation undetected until manual month-end reconciliation.</p>
+      <pre>-- Fix Pattern: Monotonic Epoch Fence + Double-Entry Conservation Check
+INSERT INTO ledger_entries (tx_id, epoch_id, account_id, asset, delta_atomic)
+SELECT ..., :epoch_id, ... FROM funding_staging
+ON CONFLICT (tx_id, account_id) DO NOTHING;
+-- Post-batch invariant: SUM(delta_atomic) per (epoch_id, asset) MUST equal 0.</pre>
+    </div>
+
+    <div class="finding">
+      <div class="tag-crit">CRITICAL · Finding #02 — Non-Idempotent Deposit / Payout Webhook Replay</div>
+      <h3>Concurrent Provider Retries Credit User Balance Twice Under Timeout</h3>
+      <p class="muted"><strong>Root Cause:</strong> Webhook handler checks <code>SELECT EXISTS(...)</code> before <code>INSERT</code> without a unique constraint on <code>(provider, external_event_id)</code> inside the same serializable transaction.</p>
+      <p class="muted"><strong>Impact:</strong> Two overlapping webhook retries within 40ms both pass the existence check and double-credit stablecoin deposits, enabling immediate withdrawal extraction.</p>
+      <pre>-- Fix Pattern: Atomic Idempotency Key Table + Row-Level Account Lock
+INSERT INTO external_events (provider, event_id, payload_hash)
+VALUES ($1, $2, $3) ON CONFLICT (provider, event_id) DO NOTHING RETURNING id;
+-- Only credit ledger if RETURNING id IS NOT NULL inside the SAME DB transaction.</pre>
+    </div>
+
+    <div class="finding">
+      <div class="tag-high">HIGH · Finding #03 — Fee &amp; Funding Rounding Asymmetry Leak</div>
+      <h3>Truncation Toward Zero Allows Systematic Dust Extraction Across Micro-Orders</h3>
+      <p class="muted"><strong>Root Cause:</strong> Maker rebates round half-up while protocol taker fees and funding debits truncate via integer division, creating positive expected value for automated split-order bots.</p>
+      <pre>// Fix Pattern: Protocol-Favoring Directional Rounding
+feeAtomic    = ceilDiv(notionalAtomic * feeBps, 10_000n);     // Round UP protocol fees
+rebateAtomic = floorDiv(notionalAtomic * rebateBps, 10_000n); // Round DOWN rebates</pre>
+    </div>
+
+    <h2 class="section-title">Engagement Terms &amp; Boundaries</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Fixed Fee:</strong> $5,000 USD (50% upfront to start, 50% on 48-hour report delivery). Accepted in USDC (Arbitrum / Base / Ethereum) or international wire/invoice.</li>
+        <li><strong>Scope:</strong> Up to 1 core clearing/settlement repository (or smart-contract accounting module) + ledger DB schema + reconciliation scripts.</li>
+        <li><strong>Optional Upgrade:</strong> Monthly Principal Reliability &amp; Reconciliation Retainer ($15,000/mo) for teams scaling past $100M monthly volume.</li>
+        <li><strong>Liability &amp; Compliance Boundary:</strong> Best-effort architectural &amp; code reliability advisory; strictly non-custodial, no access to live keys or customer PII.</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      HyperEdge Clearing Reliability Practice · Built by independent financial-infrastructure architect. 100% static overseas audit landing page · See also <a href="../payoutcheck/" style="color:var(--accent)">PayoutCheck</a>.
+    </div>
+  </div>
+  <script>
+    fetch('/api/builder-config').then(r => r.json()).then(cfg => {
+      if (cfg && cfg.auditContact) {
+        document.getElementById('bookAuditBtn').href = cfg.auditContact;
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
