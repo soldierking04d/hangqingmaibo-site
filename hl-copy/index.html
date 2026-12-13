@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PolyHyper Edge — Non-Custodial Hyperliquid Copy-Sync &amp; Funding Radar (3 bps)</title>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#1f2a3d; --text:#e8eef9; --muted:#94a3b8; --accent:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:14px; margin-bottom:24px; border-bottom:1px solid var(--border); font-size:13px; }
+    .topbar a { color:var(--accent); text-decoration:none; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(34,211,238,.12); color:var(--accent); border:1px solid rgba(34,211,238,.3); }
+    .pill-green { background:rgba(52,211,153,.14); color:var(--green); border-color:rgba(52,211,153,.35); }
+    h1 { font-size:32px; line-height:1.2; margin:14px 0 10px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); max-width:780px; margin:0 0 22px; font-size:15px; }
+    .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; margin-top:18px; }
+    @media (max-width:820px) { .grid2 { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h2 { margin:0 0 10px; font-size:17px; }
+    .btn { display:inline-block; cursor:pointer; border:none; border-radius:10px; padding:11px 18px; font-weight:700; font-size:14px; text-decoration:none; }
+    .btn-primary { background:var(--accent); color:#04131e; }
+    .btn-ghost { background:#0c1322; color:var(--text); border:1px solid var(--border); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid rgba(31,42,61,.6); font-size:13px; }
+    .muted { color:var(--muted); font-size:12px; }
+    .ok { color:var(--green); font-weight:700; }
+    .warn { color:var(--amber); font-weight:700; }
+    .bad { color:var(--red); font-weight:700; }
+    input[type=text] { width:100%; background:#080c14; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family:ui-monospace,Menlo,monospace; font-size:13px; }
+    .status-box { margin-top:12px; padding:10px 12px; border-radius:8px; background:#080c14; border:1px solid var(--border); font-size:12px; color:#cbd5e1; white-space:pre-wrap; }
+    .cta-bar { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 26px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="../">← Studio Overview</a> · <a href="../audit/">48h Clearing Audit</a></div>
+    <div>
+      <a href="https://t.me/hyperedge_alerts" target="_blank">📢 @hyperedge_alerts</a> ·
+      <a href="https://t.me/PolyHyperEdgeBot" target="_blank">🤖 @PolyHyperEdgeBot</a>
+    </div>
+  </div>
+
+  <span class="pill">100% Non-Custodial · Zero Withdrawal Rights</span>
+  <span class="pill pill-green">3 bps (0.03%) Native Hyperliquid Builder Fee</span>
+  <h1>Hyperliquid Proportional Copy-Sync &amp; Cross-Venue Funding Terminal</h1>
+  <p class="sub">
+    Built on exchange-grade clearing state-machine invariants: proportional partial-fill syncing, reduce-only zero-dust closes, hard leverage caps, and IOC slippage protection.
+    All orders route through Hyperliquid's official trade-only Agent Wallet &amp; on-chain <code>ApproveBuilderFee</code> — your funds never leave your own Hyperliquid account.
+  </p>
+
+  <div class="cta-bar">
+    <button class="btn btn-primary" id="connectBtn">1. Connect MetaMask / Rabby →</button>
+    <button class="btn btn-ghost" id="approveBtn">2. Approve 0.03% (3 bps) Builder Fee</button>
+    <a class="btn btn-ghost" href="https://t.me/PolyHyperEdgeBot" target="_blank">Open @PolyHyperEdgeBot →</a>
+    <a class="btn btn-ghost" href="https://t.me/hyperedge_alerts" target="_blank">Join Live Whale Channel</a>
+  </div>
+  <div id="walletStatus" class="status-box">Wallet not connected. Connect an EVM wallet to verify your Hyperliquid Perps balance or sign on-chain ApproveBuilderFee (max 0.03%).</div>
+
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2>⚡ Live Cross-Venue Funding Arb (HL vs Binance/Bybit)</h2>
+        <button class="btn btn-ghost" style="padding:5px 10px;font-size:12px;" id="refreshRadar">↻ Refresh</button>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">Filter: &gt;$5M 24h Vol · Sorted by Net Spread APR (6 bps maker round-trip)</div>
+      <div id="radarList"><div class="muted">Fetching live Hyperliquid mainnet funding...</div></div>
+    </div>
+
+    <div class="card">
+      <h2>🐋 Live Hyperliquid Whale Wallet Inspector</h2>
+      <p class="muted" style="margin-top:0;">Inspect any Hyperliquid <code>0x...</code> trader address in real time (equity, open positions, leverage &amp; unrealized PnL).</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="inspectAddr" placeholder="Paste any 0x... Hyperliquid wallet address" />
+        <button class="btn btn-primary" style="padding:9px 14px;" id="inspectBtn">Inspect</button>
+      </div>
+      <div id="inspectOut" class="status-box">Enter a 42-char 0x address to fetch live clearinghouseState directly from Hyperliquid mainnet.</div>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+        <h2 style="font-size:15px;">🤝 30% Partner / KOL Referral Split</h2>
+        <p class="muted" style="margin:6px 0;">Run a Hyperliquid trading group? Open <a href="https://t.me/PolyHyperEdgeBot" target="_blank" style="color:var(--accent)">@PolyHyperEdgeBot</a> and send <code>/ref</code> to generate your 30% Builder Fee partner invite link.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Set once the Builder Address holds >= 100 USDC on Hyperliquid Perps
+const BUILDER_ADDRESS = 'PENDING_BUILDER_ADDRESS';
+const MAX_FEE_RATE = '0.03%'; // 3 bps
+
+let connectedAccount = null;
+
+function setStatus(msg) {
+  document.getElementById('walletStatus').textContent = msg;
+}
+
+async function hlInfo(body) {
+  const res = await fetch('https://api.hyperliquid.xyz/info', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error('Hyperliquid API HTTP ' + res.status);
+  return res.json();
+}
+
+async function loadRadar() {
+  const el = document.getElementById('radarList');
+  try {
+    const [metaRes, predRes] = await Promise.all([
+      hlInfo({ type: 'metaAndAssetCtxs' }),
+      hlInfo({ type: 'predictedFundings' }),
+    ]);
+    const universe = metaRes?.[0]?.universe || [];
+    const ctxs = metaRes?.[1] || [];
+    const volMap = new Map();
+    universe.forEach((u, i) => volMap.set(u.name, Number(ctxs[i]?.dayNtlVlm || 0)));
+
+    const rows = [];
+    for (const [coin, venues] of predRes || []) {
+      const vol = volMap.get(coin) || 0;
+      if (vol < 5_000_000) continue;
+      const byV = Object.fromEntries((venues || []).map(([v, d]) => [v, d]));
+      const hl = Number(byV.HlPerp?.fundingRate ?? NaN) * 24 * 365 * 100;
+      if (!Number.isFinite(hl)) continue;
+      const bin = byV.BinPerp?.fundingRate !== undefined ? Number(byV.BinPerp.fundingRate) * 3 * 365 * 100 : null;
+      const byb = byV.BybitPerp?.fundingRate !== undefined ? Number(byV.BybitPerp.fundingRate) * 3 * 365 * 100 : null;
+      const cands = [];
+      if (bin !== null && Number.isFinite(bin)) cands.push(['Binance', hl - bin]);
+      if (byb !== null && Number.isFinite(byb)) cands.push(['Bybit', hl - byb]);
+      if (!cands.length) continue;
+      cands.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+      const [peer, raw] = cands[0];
+      const apr = Math.abs(raw);
+      const beHours = apr > 0 ? (0.06 / (apr / 100)) * 8760 : 999;
+      rows.push({ coin, vol, dir: raw > 0 ? `SHORT HL / LONG ${peer}` : `LONG HL / SHORT ${peer}`, apr, beHours });
+    }
+    rows.sort((a, b) => b.apr - a.apr);
+    el.innerHTML = rows.slice(0, 10).map((r) => `
+      <div class="row">
+        <div><strong>${r.coin}</strong> <span class="muted">($${(r.vol / 1e6).toFixed(1)}M 24h)</span><div class="muted">${r.dir}</div></div>
+        <div style="text-align:right">
+          <div class="${r.apr >= 35 ? 'ok' : 'warn'}">${r.apr.toFixed(1)}% APR</div>
+          <div class="muted">BE ${r.beHours < 99 ? r.beHours.toFixed(1) + 'h' : '—'}</div>
+        </div>
+      </div>
+    `).join('') || '<div class="muted">No >$5M liquid spreads right now.</div>';
+  } catch (e) {
+    el.innerHTML = `<div class="bad">Failed to load live Hyperliquid data: ${e.message}</div>`;
+  }
+}
+
+async function inspectWallet(addr) {
+  const out = document.getElementById('inspectOut');
+  if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) {
+    out.textContent = 'Invalid EVM address. Please paste a 42-char 0x... address.';
+    return;
+  }
+  out.textContent = 'Querying Hyperliquid mainnet clearinghouseState...';
+  try {
+    const d = await hlInfo({ type: 'clearinghouseState', user: addr });
+    const eq = Number(d?.marginSummary?.accountValue || 0);
+    const pos = (d?.assetPositions || []).map((x) => x.position).filter((p) => p && Math.abs(Number(p.szi || 0)) > 0);
+    const lines = [
+      `Address: ${addr}`,
+      `Perps Account Equity: $${eq.toLocaleString('en-US', { maximumFractionDigits: 2 })}`,
+      `Builder Fee Eligibility (>= $100 Perps): ${eq >= 100 ? 'ELIGIBLE' : 'BELOW $100 THRESHOLD'}`,
+      `Open Positions: ${pos.length}`,
+      '',
+    ];
+    for (const p of pos.slice(0, 10)) {
+      const side = Number(p.szi) > 0 ? 'LONG' : 'SHORT';
+      lines.push(`• ${p.coin} ${side} ${Math.abs(Number(p.szi))} | Val $${Number(p.positionValue).toFixed(0)} | uPnL ${Number(p.unrealizedPnl) >= 0 ? '+' : ''}$${Number(p.unrealizedPnl).toFixed(2)}`);
+    }
+    out.textContent = lines.join('\n');
+  } catch (e) {
+    out.textContent = 'Error: ' + e.message;
+  }
+}
+
+document.getElementById('connectBtn').addEventListener('click', async () => {
+  if (!window.ethereum) {
+    setStatus('No injected EVM wallet detected. Install MetaMask or Rabby in Chrome.');
+    return;
+  }
+  try {
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    connectedAccount = accounts[0];
+    document.getElementById('inspectAddr').value = connectedAccount;
+    const d = await hlInfo({ type: 'clearinghouseState', user: connectedAccount });
+    const eq = Number(d?.marginSummary?.accountValue || 0);
+    setStatus(`Connected: ${connectedAccount}\nHyperliquid Perps Equity: $${eq.toFixed(2)} USDC\nReady to sign non-custodial ApproveBuilderFee (${MAX_FEE_RATE}).`);
+    inspectWallet(connectedAccount);
+  } catch (e) {
+    setStatus('Wallet connection cancelled or failed: ' + e.message);
+  }
+});
+
+document.getElementById('approveBtn').addEventListener('click', async () => {
+  if (!/^0x[a-fA-F0-9]{40}$/.test(BUILDER_ADDRESS)) {
+    setStatus('Builder Code address is being activated (>=100 USDC Perps verification pending). Join @PolyHyperEdgeBot for instant activation alert.');
+    return;
+  }
+  if (!connectedAccount || !window.ethereum) {
+    setStatus('Please click "1. Connect MetaMask / Rabby" first.');
+    return;
+  }
+  try {
+    const nonce = Date.now();
+    const typedData = {
+      domain: { name: 'HyperliquidSignTransaction', version: '1', chainId: 42161, verifyingContract: '0x0000000000000000000000000000000000000000' },
+      types: {
+        EIP712Domain: [
+          { name: 'name', type: 'string' },
+          { name: 'version', type: 'string' },
+          { name: 'chainId', type: 'uint256' },
+          { name: 'verifyingContract', type: 'address' },
+        ],
+        'HyperliquidTransaction:ApproveBuilderFee': [
+          { name: 'hyperliquidChain', type: 'string' },
+          { name: 'maxFeeRate', type: 'string' },
+          { name: 'builder', type: 'address' },
+          { name: 'nonce', type: 'uint64' },
+        ],
+      },
+      primaryType: 'HyperliquidTransaction:ApproveBuilderFee',
+      message: { hyperliquidChain: 'Mainnet', maxFeeRate: MAX_FEE_RATE, builder: BUILDER_ADDRESS, nonce },
+    };
+    setStatus('Waiting for EIP-712 ApproveBuilderFee signature in your wallet (0 gas, non-custodial)...');
+    const sigHex = await window.ethereum.request({ method: 'eth_signTypedData_v4', params: [connectedAccount, JSON.stringify(typedData)] });
+    const r = '0x' + sigHex.slice(2, 66);
+    const s = '0x' + sigHex.slice(66, 130);
+    const v = parseInt(sigHex.slice(130, 132), 16);
+    const resp = await fetch('https://api.hyperliquid.xyz/exchange', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        action: { type: 'approveBuilderFee', hyperliquidChain: 'Mainnet', signatureChainId: '0xa4b1', maxFeeRate: MAX_FEE_RATE, builder: BUILDER_ADDRESS, nonce },
+        nonce,
+        signature: { r, s, v },
+      }),
+    }).then((x) => x.json());
+    setStatus('Hyperliquid Response:\n' + JSON.stringify(resp, null, 2));
+  } catch (e) {
+    setStatus('ApproveBuilderFee failed or rejected: ' + e.message);
+  }
+});
+
+document.getElementById('inspectBtn').addEventListener('click', () => inspectWallet(document.getElementById('inspectAddr').value.trim()));
+document.getElementById('refreshRadar').addEventListener('click', loadRadar);
+loadRadar();
+</script>
+</body>
+</html>
