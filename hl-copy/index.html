@@ -70,7 +70,13 @@
 
     <div class="card">
       <h2>🐋 Live Hyperliquid Whale Wallet Inspector</h2>
-      <p class="muted" style="margin-top:0;">Inspect any Hyperliquid <code>0x...</code> trader address in real time (equity, open positions, leverage &amp; unrealized PnL).</p>
+      <p class="muted" style="margin-top:0;">Inspect any Hyperliquid <code>0x...</code> trader address in real time, or click a verified Top-PnL mainnet whale below:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px;" onclick="quickInspect('0x7fdafde5cfb5465924316eced2d3715494c517d1')">BobbyBigSize (+$35.5M/30d)</button>
+        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px;" onclick="quickInspect('0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf')">0x87f9..e2cf (+$46.2M/30d)</button>
+        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px;" onclick="quickInspect('0x45d26f28196d226497130c4bac709d808fed4029')">0x45d2..4029 (+$31.5M/30d)</button>
+        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px;" onclick="quickInspect('0x218a65e21eddeece7a9df38c6bbdd89f692b7da2')">0x218a..7da2 (+190% ROI)</button>
+      </div>
       <div style="display:flex;gap:8px;margin-bottom:10px;">
         <input type="text" id="inspectAddr" placeholder="Paste any 0x... Hyperliquid wallet address" />
         <button class="btn btn-primary" style="padding:9px 14px;" id="inspectBtn">Inspect</button>
@@ -86,9 +92,14 @@
 </div>
 
 <script>
-// Set once the Builder Address holds >= 100 USDC on Hyperliquid Perps
-const BUILDER_ADDRESS = 'PENDING_BUILDER_ADDRESS';
+// Verified Hyperliquid Builder Address (0.03% / 3 bps max fee rate)
+const BUILDER_ADDRESS = '0x7df2e6c134a57992694e24cdd2400a1610235d56';
 const MAX_FEE_RATE = '0.03%'; // 3 bps
+
+function quickInspect(addr) {
+  document.getElementById('inspectAddr').value = addr;
+  inspectWallet(addr);
+}
 
 let connectedAccount = null;
 
