@@ -84,6 +84,13 @@
       <div id="inspectOut" class="status-box">Enter a 42-char 0x address to fetch live clearinghouseState directly from Hyperliquid mainnet.</div>
 
       <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+        <h2 style="font-size:15px;">🧮 Transparent 3 bps Builder Fee Calculator</h2>
+        <p class="muted" style="margin:6px 0;">Enter monthly perp volume ($ USD) to compare our 3 bps (0.03%) fee vs typical 8–10 bps retail TG bots:</p>
+        <input type="text" id="feeVolInput" value="100000" oninput="calcFee()" />
+        <div id="feeCalcOut" class="status-box" style="margin-top:8px;"></div>
+      </div>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
         <h2 style="font-size:15px;">🤝 30% Partner / KOL Referral Split</h2>
         <p class="muted" style="margin:6px 0;">Run a Hyperliquid trading group? Open <a href="https://t.me/PolyHyperEdgeBot" target="_blank" style="color:var(--accent)">@PolyHyperEdgeBot</a> and send <code>/ref</code> to generate your 30% Builder Fee partner invite link.</p>
       </div>
@@ -261,6 +268,17 @@ document.getElementById('approveBtn').addEventListener('click', async () => {
 
 document.getElementById('inspectBtn').addEventListener('click', () => inspectWallet(document.getElementById('inspectAddr').value.trim()));
 document.getElementById('refreshRadar').addEventListener('click', loadRadar);
+
+function calcFee() {
+  const raw = Number(String(document.getElementById('feeVolInput')?.value || '0').replace(/[^0-9.]/g, '')) || 0;
+  const ours = raw * 0.0003;
+  const typical = raw * 0.0008;
+  const saved = typical - ours;
+  document.getElementById('feeCalcOut').textContent =
+    `Volume: $${raw.toLocaleString('en-US')}\nPolyHyper Edge (3 bps): $${ours.toFixed(2)}  |  Typical Bot (8 bps): $${typical.toFixed(2)}\nYou Save: $${saved.toFixed(2)} (62.5% lower routing fee)`;
+}
+window.calcFee = calcFee;
+calcFee();
 loadRadar();
 </script>
 </body>
