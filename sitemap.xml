@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hangqingmaibo.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hangqingmaibo.com/hl-copy/</loc><changefreq>hourly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://hangqingmaibo.com/payoutcheck/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://hangqingmaibo.com/audit/</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://hangqingmaibo.com/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/hl-copy/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/payoutcheck/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/audit/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/btc-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/eth-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/sol-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/hype-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/xrp-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/doge-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/sui-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/ena-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/xmr-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://hangqingmaibo.com/funding/strk-hyperliquid-funding-arbitrage/</loc><changefreq>daily</changefreq></url>
 </urlset>

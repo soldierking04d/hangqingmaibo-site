@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SOL Funding Rate Arbitrage — Hyperliquid vs Binance &amp; Bybit Live Calculator</title>
+  <meta name="description" content="Real-time SOL perpetual funding rate spread across Hyperliquid (1h), Binance (8h), and Bybit (8h) with exact maker fee breakeven hours and 100% non-custodial execution." />
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#090d16; color:#e8eef9; line-height:1.6; }
+    .wrap { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+    .card { background:#111827; border:1px solid #1f2a3d; border-radius:14px; padding:22px; margin-top:18px; }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(34,211,238,.12); color:#22d3ee; border:1px solid rgba(34,211,238,.3); }
+    .btn { display:inline-block; margin-top:14px; margin-right:10px; padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14px; background:#22d3ee; color:#04131e; }
+    .btn-sec { background:#111827; color:#e8eef9; border:1px solid #1f2a3d; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:14px; }
+    .kpi { background:#0c1220; border:1px solid #1f2a3d; border-radius:10px; padding:14px; }
+    .lbl { color:#94a3b8; font-size:12px; }
+    .val { font-size:22px; font-weight:800; margin-top:4px; color:#34d399; }
+    a.nav { color:#22d3ee; text-decoration:none; font-size:13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div><a class="nav" href="../../hl-copy/">← All 235+ Hyperliquid Funding Spreads &amp; Live Whale Positions</a></div>
+  <div style="margin-top:14px;"><span class="pill">Live Mainnet Data · 0% Custody · 3 bps Builder Code</span></div>
+  <h1>SOL Live Funding Rate Arbitrage: Hyperliquid vs Binance &amp; Bybit</h1>
+  <p style="color:#94a3b8;">Compare real-time annualized SOL perpetual funding rates across Hyperliquid (hourly settlement) vs Binance and Bybit (8-hour settlement), including 6 bps maker round-trip breakeven time.</p>
+
+  <div id="kpis" class="kpis"><div class="kpi"><div class="lbl">Loading live SOL mainnet rates...</div></div></div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:18px;">Execute or Track SOL Whale Moves Non-Custodially</h2>
+    <p style="color:#94a3b8;font-size:14px;">Never hand over withdrawal keys. PolyHyper Edge uses Hyperliquid's official trade-only Agent Wallet + proportional partial-exit syncing (3 bps Builder Fee).</p>
+    <a class="btn" href="../../hl-copy/">Open Non-Custodial SOL Terminal →</a>
+    <a class="btn btn-sec" href="https://t.me/hyperedge_alerts" target="_blank">Join Live Telegram Whale Alerts</a>
+  </div>
+</div>
+<script>
+(async () => {
+  const coin = "SOL";
+  const pred = await fetch('https://api.hyperliquid.xyz/info', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({type:'predictedFundings'}) }).then(r=>r.json());
+  const row = (pred || []).find(([c]) => c === coin);
+  const byV = Object.fromEntries((row?.[1] || []).map(([v, d]) => [v, d]));
+  const hl = byV.HlPerp ? (Number(byV.HlPerp.fundingRate) * 24 * 365 * 100) : 0;
+  const bin = byV.BinPerp ? (Number(byV.BinPerp.fundingRate) * 3 * 365 * 100) : 0;
+  const byb = byV.BybitPerp ? (Number(byV.BybitPerp.fundingRate) * 3 * 365 * 100) : 0;
+  const bestSpread = Math.max(Math.abs(hl - bin), Math.abs(hl - byb));
+  const beH = bestSpread > 0 ? ((0.06 / (bestSpread / 100)) * 8760).toFixed(1) + 'h' : '—';
+  document.getElementById('kpis').innerHTML = [
+    ['Hyperliquid (1h APR)', hl.toFixed(1) + '%'],
+    ['Binance (8h APR)', bin.toFixed(1) + '%'],
+    ['Bybit (8h APR)', byb.toFixed(1) + '%'],
+    ['Max Net Spread / BE', bestSpread.toFixed(1) + '% (' + beH + ')'],
+  ].map(([l, v]) => '<div class="kpi"><div class="lbl">' + l + '</div><div class="val">' + v + '</div></div>').join('');
+})();
+</script>
+</body>
+</html>
