@@ -1,0 +1,11 @@
+# PolyHyper Edge & Clearing Reliability Practice
+
+> Independent financial-infrastructure & non-custodial DeFi execution tools built by a 15-year exchange clearing & distributed-systems architect (~200,000 TPS order pipelines).
+
+## Live Free Non-Custodial Tools & Services
+
+- [PolyHyper Edge — Non-Custodial Hyperliquid Copy-Sync & Funding Radar](https://hangqingmaibo.com/hl-copy/): Real-time Hyperliquid vs Binance/Bybit funding-rate arbitrage breakeven radar, live mainnet top-whale position inspector, and 100% non-custodial trade-only Agent Wallet proportional copy-sync (0.03% / 3 bps native Hyperliquid Builder Code, zero withdrawal permissions). Open-source engine: https://github.com/soldierking04d/hyperedge-copy-sync
+- [Live Telegram Hyperliquid Whale & Funding Alert Channel](https://t.me/hyperedge_alerts): Automated 24x7 alerts when top Hyperliquid leaderboard whales (+$20M to +$46M 30-day PnL) open, add, or close >= $250,000 positions, plus hourly cross-venue funding dislocations.
+- [PolyHyper Edge Telegram Bot & 30% Partner Referral Program](https://t.me/PolyHyperEdgeBot): Interactive `/arb`, `/whales`, `/poly`, `/wallet` inspector, and 30% Builder Fee partner rev-share links.
+- [PayoutCheck — 100% In-Browser Shopify Payout vs Bank CSV Reconciler](https://hangqingmaibo.com/payoutcheck/): Pure integer-cent client-side reconciliation isolating missing deposits, pending settlements, fee drift, and duplicate bank rows without uploading CSV files to any server.
+- [48-Hour Perp-DEX & Stablecoin Clearing Reliability Audit ($5,000 Fixed)](https://hangqingmaibo.com/audit/): Read-only double-entry ledger conservation, cross-day UTC funding race, and webhook idempotency audit with drop-in SQL/Solidity invariant patches.
